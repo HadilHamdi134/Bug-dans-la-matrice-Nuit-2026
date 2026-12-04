@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livre d’or — Phare du Cap Morvenn</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body data-root="../">
+<div id="site-header"></div>
+
+<main class="wrap">
+  <h1 style="margin-top:40px">Livre d’or</h1>
+  <p class="lead">Les mots laissés par nos visiteurs, du plus récent au plus ancien.</p>
+
+  <div class="book" id="book">
+    <article class="msg"><header><span>Nadia &amp; Tom — Rennes</span><span>19 septembre 2024</span></header>
+      <p>Merci à la conservatrice. Le registre des gardiens est bouleversant, on a lu toutes les entrées d’une traite.</p></article>
+    <article class="msg"><header><span>Jean-Marc P. — Lorient</span><span>2 août 2024</span></header>
+      <p>Visite guidée passionnante. L’escalier est long, mais la vue en haut vaut chaque marche.</p></article>
+    <article class="msg"><header><span>Famille Dubreuil — Nantes</span><span>14 juillet 2024</span></header>
+      <p>Les enfants ont adoré compter les marches. Ils ont trouvé un total différent à chaque fois !</p></article>
+    <article class="msg"><header><span>A. Le Goff — Morvenn</span><span>3 novembre 2023</span></header>
+      <p>Merci d’être monté. Je referme derrière vous. À demain.</p></article>
+    <article class="msg"><header><span>Mme Rolland — Brest</span><span>22 octobre 2023</span></header>
+      <p>Très belle journée, même sous la bruine. La salle des gardiens est joliment reconstituée.</p></article>
+    <article class="msg"><header><span>Anonyme</span><span>29 février 2023</span></header>
+      <p>Rien à signaler. Sauf peut-être le vent.</p></article>
+    <article class="msg"><header><span>Colette &amp; Yann — Quimper</span><span>11 janvier 2023</span></header>
+      <p>Première visite hors saison : le phare est encore plus beau quand il n’y a personne.</p></article>
+  </div>
+
+  <h2>Laisser un mot</h2>
+  <form class="gb" id="gb">
+    <input id="gb-name" placeholder="Votre nom et votre ville" maxlength="60" required>
+    <textarea id="gb-text" rows="3" placeholder="Votre message" maxlength="240" required></textarea>
+    <div><button type="submit">Signer le livre</button></div>
+  </form>
+</main>
+
+<div id="site-footer"></div>
+<script src="../js/app.js"></script>
+<script src="../js/registre.js"></script>
+<script src="../js/pages/livre-dor.js"></script>
+</body>
+</html>

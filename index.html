@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phare du Cap Morvenn — Écomusée des Phares et Balises</title>
+<meta name="description" content="Écomusée du phare du Cap Morvenn : histoire, visite, marées, registre des gardiens.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body data-root="">
+<!-- escalier : ne pas recompter après 213. Merci. -->
+<div id="site-header"></div>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">Écomusée · Cap Morvenn · Finistère</p>
+      <h1>Le phare<br>du Cap Morvenn</h1>
+      <p class="lead">Depuis 1887, une tour de granit veille sur la pointe la plus exposée de la côte. Montez ses marches, lisez le registre de ses gardiens, consultez les marées : le phare se visite toute l’année, sauf le lundi.</p>
+      <p><a class="btn" href="pages/visite.html" style="text-decoration:none">Préparer ma visite</a></p>
+    </div>
+
+    <svg class="hero-svg" viewBox="0 0 360 460" role="img" aria-label="Illustration du phare du Cap Morvenn">
+      <defs>
+        <clipPath id="tw"><polygon points="150,352 165,112 195,112 210,352"/></clipPath>
+      </defs>
+      <rect width="360" height="460" fill="#dfd0aa"/>
+      <circle cx="70" cy="86" r="34" fill="#e8b94f" opacity=".85"/>
+      <path class="beam" d="M180 88 L360 30 L360 146Z" fill="#fff6c8"/>
+      <rect y="372" width="360" height="88" fill="#16243a"/>
+      <path d="M0 392 q40 -14 80 0 t80 0 t80 0 t80 0 v70 h-320z" fill="#2c4a5c"/>
+      <path d="M84 410 L132 352 H228 L276 410Z" fill="#34383d"/>
+      <g clip-path="url(#tw)">
+        <rect x="140" y="110" width="80" height="244" fill="#f4eddb"/>
+        <rect x="140" y="160" width="80" height="46" fill="#b3321f"/>
+        <rect x="140" y="252" width="80" height="46" fill="#b3321f"/>
+      </g>
+      <polygon points="150,352 165,112 195,112 210,352" fill="none" stroke="#16243a" stroke-width="3"/>
+      <rect x="156" y="102" width="48" height="10" fill="#16243a"/>
+      <rect x="164" y="72" width="32" height="30" fill="#c8962a" stroke="#16243a" stroke-width="3"/>
+      <rect class="beam" x="164" y="72" width="32" height="30" fill="#fffbe0"/>
+      <path d="M158 72 L180 50 L202 72Z" fill="#b3321f" stroke="#16243a" stroke-width="3"/>
+      <path d="M170 352 v-26 a10 10 0 0 1 20 0 v26z" fill="#16243a"/>
+    </svg>
+  </section>
+
+  <section class="plaque" aria-labelledby="fiche">
+    <h2 id="fiche">Fiche technique</h2>
+    <dl>
+      <dt>Hauteur</dt><dd>38 mètres</dd>
+      <dt>Escalier</dt><dd>213 marches</dd>
+      <dt>Mise en service</dt><dd>1887</dd>
+      <dt>Feu</dt><dd>À éclats, blanc — 2 éclats toutes les 12 secondes</dd>
+      <dt>Portée</dt><dd>24 milles nautiques</dd>
+      <dt>Automatisé</dt><dd>1965</dd>
+    </dl>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <h3>Histoire &amp; gardiens</h3>
+      <p>De la décision de 1881 à l’automatisation de 1965, trois gardiens se sont succédé.</p>
+      <a href="pages/histoire.html">Lire l’histoire</a>
+    </article>
+    <article class="card">
+      <h3>Le registre</h3>
+      <p>Le journal de bord de la tour, entrée après entrée, de la première nuit à aujourd’hui.</p>
+      <a href="pages/journal.html">Ouvrir le registre</a>
+    </article>
+    <article class="card">
+      <h3>Marées du mois</h3>
+      <p>Heures de pleine mer et coefficients, pour choisir son jour de visite sur l’estran.</p>
+      <a href="pages/marees.html">Consulter le tableau</a>
+    </article>
+  </section>
+
+  <p class="notice">L’écomusée est un lieu vivant et ses pages sont relues chaque saison. Il arrive pourtant qu’une erreur s’y glisse. Si quelque chose vous paraît faux, consignez-le dans le registre des erreurs (bouton en bas à gauche) : la conservatrice vous en sera reconnaissante.</p>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/app.js"></script>
+<script src="js/registre.js"></script>
+</body>
+</html>
