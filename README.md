@@ -1,3 +1,4 @@
+
 # Phare du Cap Morvenn — Écomusée des Phares et Balises
 
 > **Document explicatif — Nuit de l'Info, défi « Incohérences »**
@@ -77,3 +78,5 @@ Aucune installation ni dépendance : ouvrir `index.html` dans un navigateur (ou 
 ```
 
 Technologies : HTML5, CSS3 et JavaScript natif. Aucune bibliothèque, aucune image externe, aucun appel réseau : tout fonctionne hors ligne.
+=======
+# Bug-dans-la-matrice-Nuit-2026
