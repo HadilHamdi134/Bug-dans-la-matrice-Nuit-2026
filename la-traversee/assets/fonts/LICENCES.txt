@@ -1,0 +1,7 @@
+Polices hébergées localement dans ce projet (sous-ensemble « latin », format woff2).
+Les deux sont distribuées sous la licence SIL Open Font License 1.1 (https://openfontlicense.org),
+qui autorise l'usage, l'intégration et la redistribution, y compris commerciale.
+
+- Limelight : Copyright 2011 The Limelight Project Authors (Eduardo Tunni). Récupérée via Google Fonts.
+- Source Sans 3 : Copyright 2010-2020 Adobe (http://www.adobe.com/), avec le nom réservé « Source ».
+  Récupérée via Google Fonts.

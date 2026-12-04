@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composants — La Traversée</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preload" href="assets/fonts/limelight-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="dev-composants.html"><img src="assets/logo.svg" alt="" width="36" height="36"><span>La Traversée</span></a>
+    <button class="btn btn--secondary btn--sm" type="button" data-theme-toggle aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span data-theme-label>Mode nuit</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu" class="container section">
+  <p class="eyebrow">Étape 1 · Bibliothèque de composants</p>
+  <h1>Paris ↔ Angleterre, en toute sérénité</h1>
+  <p class="lead">Page de développement : elle montre tous les composants de base du site. Elle sera retirée à l'étape 11.</p>
+  <p class="demo-note">Les trajets montrés ci-dessous sont des exemples de mise en forme. Les vraies données arrivent à l'étape 2.</p>
+
+  <section class="demo-block reveal" aria-labelledby="t-palette" style="margin-top:var(--space-7)">
+    <h2 id="t-palette">Palette</h2>
+    <div class="demo-grid">
+      <div class="swatch" style="background:#0E2A47;color:#F4EBDC">Bleu Manche<small>#0E2A47</small></div>
+      <div class="swatch" style="background:#F4EBDC;color:#0E2A47">Crème papier<small>#F4EBDC</small></div>
+      <div class="swatch" style="background:#C8382E;color:#FFF8EC">Rouge signal<small>#C8382E</small></div>
+      <div class="swatch" style="background:#C9A227;color:#1C1503">Or laiton<small>#C9A227</small></div>
+      <div class="swatch" style="background:#8A97A6;color:#071524">Gris brume<small>#8A97A6</small></div>
+    </div>
+  </section>
+
+  <section class="demo-block reveal" aria-labelledby="t-typo">
+    <h2 id="t-typo">Typographie</h2>
+    <h1 style="font-size:2.4rem">Titre d'affiche — Limelight</h1>
+    <h3>Sous-titre de section</h3>
+    <p>Texte courant en Source Sans 3 : lisible, sobre, avec un interlignage généreux pour les longues informations pratiques. <a href="#contenu">Un lien d'exemple</a>.</p>
+    <p class="muted">Texte secondaire, utilisé pour les précisions et les mentions indicatives.</p>
+  </section>
+
+  <section class="demo-block reveal" aria-labelledby="t-btn">
+    <h2 id="t-btn">Boutons</h2>
+    <div class="demo-row">
+      <button class="btn btn--primary" type="button">Réserver</button>
+      <button class="btn btn--secondary" type="button">Voir le détail</button>
+      <button class="btn btn--ghost" type="button">Jouer</button>
+      <button class="btn btn--primary" type="button" disabled>Indisponible</button>
+      <button class="btn btn--secondary" type="button" disabled>Complet</button>
+    </div>
+    <p class="muted" style="margin-top:var(--space-3)">États : survol, focus clavier (Tab), appui et désactivé. Chaque zone cliquable fait au moins 44 px.</p>
+  </section>
+
+  <section class="demo-block reveal" aria-labelledby="t-badge">
+    <h2 id="t-badge">Badges</h2>
+    <div class="demo-row">
+      <span class="badge">Direct</span>
+      <span class="badge">Correspondance</span>
+      <span class="badge">Accessible PMR</span>
+      <span class="badge">Wi-Fi</span>
+      <span class="badge">Animaux acceptés</span>
+      <span class="badge badge--accent">Dernières places</span>
+      <span class="badge badge--ok">Disponible</span>
+      <span class="badge badge--gold">Nouveau</span>
+    </div>
+  </section>
+
+  <section class="demo-block" aria-labelledby="t-card">
+    <h2 id="t-card" class="reveal">Cartes de voyage</h2>
+    <div class="demo-grid">
+      <article class="card card--interactive reveal">
+        <div class="card__body">
+          <div class="trip__top">
+            <span class="trip__mode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4M9 7h.01M15 7h.01"/></svg>
+              Train
+            </span>
+            <span>Exemple · EX-001</span>
+          </div>
+          <h3 class="trip__route">Paris-Nord → Londres St Pancras<small>Exemple de mise en forme</small></h3>
+          <div class="trip__times">
+            <div class="trip__time">09:13<small>Heure de Paris</small></div>
+            <div class="trip__duration">2 h 18</div>
+            <div class="trip__time trip__time--end">10:31<small>Heure locale de Londres</small></div>
+          </div>
+          <div class="badges"><span class="badge">Direct</span><span class="badge">Wi-Fi</span></div>
+          <div class="meter">
+            <div class="meter__label"><span>Places restantes</span><span>34</span></div>
+            <div class="meter__bar" role="presentation"><div class="meter__fill" style="--fill:34%"></div></div>
+          </div>
+        </div>
+        <div class="card__foot">
+          <div class="trip__price">89 €<small>75,65 £</small></div>
+          <div class="demo-row"><button class="btn btn--secondary btn--sm" type="button">Voir le détail</button><button class="btn btn--primary btn--sm" type="button">Réserver</button></div>
+        </div>
+      </article>
+
+      <article class="card reveal" aria-busy="true" aria-label="Chargement d'un voyage">
+        <div class="card__body">
+          <span class="skeleton skeleton--line" style="width:40%">&nbsp;</span>
+          <span class="skeleton skeleton--title">&nbsp;</span>
+          <span class="skeleton skeleton--block">&nbsp;</span>
+          <span class="skeleton skeleton--line" style="margin-top:var(--space-4);width:85%">&nbsp;</span>
+          <span class="skeleton skeleton--line" style="width:60%">&nbsp;</span>
+        </div>
+      </article>
+
+      <div class="empty reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+        <strong>Aucun voyage ne correspond</strong>
+        <span>Essayez une autre date ou élargissez votre budget.</span>
+        <button class="btn btn--secondary btn--sm" type="button">Réinitialiser les filtres</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-block reveal" aria-labelledby="t-form">
+    <h2 id="t-form">Champs de formulaire</h2>
+    <form class="demo-grid" onsubmit="return false" novalidate>
+      <div class="field">
+        <label for="d-nom">Nom du passager</label>
+        <input class="input" id="d-nom" type="text" autocomplete="off" placeholder="Prénom Nom">
+        <span class="field__hint">Tel qu'il figure sur la pièce d'identité.</span>
+      </div>
+      <div class="field" data-invalid="true">
+        <label for="d-pax">Nombre de passagers</label>
+        <input class="input" id="d-pax" type="number" value="0" aria-describedby="d-pax-err" aria-invalid="true">
+        <span class="field__error" id="d-pax-err">Indiquez au moins un passager.</span>
+      </div>
+      <div class="field">
+        <label for="d-classe">Classe</label>
+        <select class="select" id="d-classe"><option>Standard</option><option>Confort</option><option>Première</option></select>
+      </div>
+      <div class="field">
+        <label for="d-budget">Budget maximum : 120 €</label>
+        <input id="d-budget" type="range" min="20" max="300" value="120">
+      </div>
+    </form>
+  </section>
+
+  <section class="demo-block reveal" aria-labelledby="t-modal">
+    <h2 id="t-modal">Modale</h2>
+    <button class="btn btn--primary" type="button" data-modal-open="demo-modal">Ouvrir la modale</button>
+    <dialog class="modal" id="demo-modal" aria-labelledby="demo-modal-title">
+      <div class="modal__body">
+        <h3 id="demo-modal-title">Site de démonstration</h3>
+        <p>Aucune réservation n'est réelle. Fermez avec le bouton, la touche Échap ou un clic sur le fond.</p>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-modal-close>Fermer</button>
+        <button class="btn btn--primary" type="button" data-modal-close>Compris</button>
+      </div>
+    </dialog>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Site de démonstration : aucune réservation réelle. Compagnies et marques fictives.</div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

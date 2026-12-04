@@ -1,0 +1,14 @@
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeur
+.vscode/
+.idea/
+
+# Outils et sorties locales
+node_modules/
+*.log
+*.tmp
+_tmp_*.html

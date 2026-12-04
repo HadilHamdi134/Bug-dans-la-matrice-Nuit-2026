@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet d'enquête · La Traversée</title>
+<meta name="description" content="Votre carnet d'enquête : les fissures détectées sur le site, et quelques indices pour trouver les autres.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="theme-color" content="#0E2A47">
+<link rel="preload" href="assets/fonts/limelight-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/billet.css">
+<link rel="stylesheet" href="css/enquete.css">
+</head>
+<body data-page="carnet">
+<div id="site-header"></div>
+
+<main id="contenu" class="section">
+  <div class="container">
+    <div id="carnet" aria-busy="true">
+      <div class="card" aria-hidden="true"><div class="card__body"><span class="skeleton skeleton--title">&nbsp;</span><span class="skeleton skeleton--block">&nbsp;</span></div></div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/carnet.js"></script>
+</body>
+</html>

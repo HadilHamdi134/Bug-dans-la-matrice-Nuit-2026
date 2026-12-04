@@ -1,0 +1,81 @@
+/* La Traversée — animations réutilisables.
+   Tout ce qui bouge doit rester discret et respecter prefers-reduced-motion (voir base.css). */
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.92); opacity: 0; }
+  60%  { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Apparition au défilement : activée seulement quand le JS est prêt,
+   pour que le contenu reste visible sans JavaScript. */
+html[data-js="ready"] .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html[data-js="ready"] .reveal.is-visible {
+  animation: reveal-up 0.6s var(--ease) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Mouvement réduit : aucun contenu n'attend d'être « révélé ». */
+@media (prefers-reduced-motion: reduce) {
+  html[data-js="ready"] .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================= Panorama de la Manche (hero) =================
+   Positions de base = position « au repos » (mouvement réduit : tout reste visible et figé). */
+@keyframes houle { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+@keyframes tangage { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(3px) rotate(1.2deg); } }
+@keyframes traversee-ferry {
+  0%   { transform: translate(330px, 304px); opacity: 0; }
+  6%   { opacity: 1; }
+  94%  { opacity: 1; }
+  100% { transform: translate(900px, 304px); opacity: 0; }
+}
+@keyframes vol-avion {
+  from { transform: translate(-190px, 0); }
+  to   { transform: translate(1300px, -26px); }
+}
+@keyframes derive-nuage { from { transform: translateX(-160px); } to { transform: translateX(1300px); } }
+@keyframes train-tunnel { from { transform: translateX(-260px); } to { transform: translateX(1300px); } }
+@keyframes rayonnement { to { transform: rotate(360deg); } }
+
+.ferry { transform: translate(560px, 304px); animation: traversee-ferry 34s linear infinite; }
+.ferry__tangage { transform-box: fill-box; transform-origin: center bottom; animation: tangage 4.5s ease-in-out infinite; }
+.avion { transform: translate(380px, -6px); animation: vol-avion 30s linear infinite; }
+.nuage--1 { transform: translateX(160px); animation: derive-nuage 80s linear infinite; }
+.nuage--2 { transform: translateX(760px); animation: derive-nuage 110s linear infinite; animation-delay: -40s; }
+.train { transform: translateX(480px); animation: train-tunnel 15s linear infinite; }
+.vagues { transform: translateX(0); }
+.vagues--arriere { animation: houle 16s linear infinite; }
+.vagues--avant { animation: houle 10s linear infinite; }
+.hero-soleil__anneau { transform-box: fill-box; transform-origin: center; animation: rayonnement 120s linear infinite; }
+
+/* Entrée des cartes de voyage (au chargement et à chaque changement de filtre) */
+.trip--entree { animation: reveal-up 0.45s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms); }
+
+/* Tracé animé d'un itinéraire (pathLength="1" : la longueur réelle n'a pas d'importance) */
+@keyframes trace {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}

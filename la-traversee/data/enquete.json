@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "total": 8,
+  "fissures": [
+    {
+      "code": "A1",
+      "titre": "L'avis de demain",
+      "lieu": "Accueil · avis de voyageurs",
+      "description": "Un voyageur raconte un voyage qu'il n'a pas encore fini, daté d'un lendemain qui n'est pas encore venu. Ici, le temps avance dans les deux sens.",
+      "indiceVague": "Quelqu'un parle d'un voyage… avant même qu'il ait eu lieu.",
+      "indicePrecis": "Sur l'accueil, faites défiler les avis de voyageurs jusqu'à celui de « V. du 13 » : regardez sa date."
+    },
+    {
+      "code": "A2",
+      "titre": "Les horloges désaccordées",
+      "lieu": "Accueil · horloges Paris et Londres",
+      "description": "Une fois par minute, Londres se souvient d'avoir été Paris. Quatre secondes d'une heure empruntée, puis le temps reprend son souffle et recule d'un pas.",
+      "indiceVague": "Deux horloges qui ne s'entendent pas toujours sur l'heure qu'il est.",
+      "indicePrecis": "Sur l'accueil, observez l'horloge de Londres pendant une minute entière."
+    },
+    {
+      "code": "A3",
+      "titre": "Le siège 13",
+      "lieu": "Réservation · plan des sièges",
+      "description": "Il existe un siège que personne n'a jamais libéré. Dans l'infobulle, une date qui ressemble à un départ : 14/11/1994.",
+      "indiceVague": "Il y a des places qui ne se libèrent jamais, même quand personne n'a réservé.",
+      "indicePrecis": "Sur la page de réservation du trajet TRV-913, passez la souris sur le siège 13A du plan."
+    },
+    {
+      "code": "A4",
+      "titre": "Le compte à rebours têtu",
+      "lieu": "Accueil · prochain départ",
+      "description": "Il compte jusqu'à treize, puis recommence. Un départ qui se prépare depuis trente ans sans jamais quitter le quai.",
+      "indiceVague": "Un compte à rebours qui n'arrive jamais à zéro.",
+      "indicePrecis": "Sur l'accueil, dans « Prochain départ », attendez que le décompte atteigne le chiffre 13."
+    },
+    {
+      "code": "A5",
+      "titre": "La météo impossible",
+      "lieu": "Accueil · météo",
+      "description": "À Douvres, le brouillard est si épais qu'on y voit à quarante kilomètres, en plein soleil. Le ciel, lui aussi, a des choses à cacher.",
+      "indiceVague": "Le ciel ne sait pas très bien ce qu'il veut, quelque part sur la côte.",
+      "indicePrecis": "Sur l'accueil, lisez attentivement la ligne de météo de Douvres."
+    },
+    {
+      "code": "A6",
+      "titre": "Le billet inversé",
+      "lieu": "Billet · code-barres et durée",
+      "description": "Le billet connaît déjà le chemin du retour. Il le murmure sous le code-barres et compte la traversée à l'envers : moins une heure.",
+      "indiceVague": "Un billet qui regarde déjà vers le retour.",
+      "indicePrecis": "Réservez un voyage, puis sur le billet survolez le code-barres et lisez la durée imprimée."
+    },
+    {
+      "code": "A7",
+      "titre": "La voix dans la console",
+      "lieu": "Console du navigateur",
+      "description": "Sous le capot, quelqu'un a laissé un mot : « Siège 13. Ne réservez pas le retour. » Il fallait ouvrir la bonne porte pour l'entendre.",
+      "indiceVague": "Certains messages ne s'écrivent pas sur la page, mais en dessous.",
+      "indicePrecis": "Ouvrez la console du navigateur (F12), lisez le message, puis tapez traversee.signaler() et validez avec Entrée."
+    },
+    {
+      "code": "A8",
+      "titre": "Le prix qui ne tombe pas juste",
+      "lieu": "Réservation · récapitulatif de TRV-913",
+      "description": "Sur ce trajet-là, les livres valent plus que les euros, et le total compte un euro de trop : le prix d'un retour, déjà ajouté.",
+      "indiceVague": "Un prix qui ne tombe pas juste, sur un trajet seulement.",
+      "indicePrecis": "Sur la réservation de TRV-913, comparez le récapitulatif (livres et total) avec les cartes de classe."
+    }
+  ]
+}

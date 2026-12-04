@@ -1,0 +1,1562 @@
+{
+  "meta": {
+    "version": 1,
+    "avertissement": "Données fictives : compagnies, horaires et prix sont inventés pour ce site de démonstration. Aucune réservation réelle.",
+    "tauxEurGbp": 0.85,
+    "fuseaux": {
+      "Europe/Paris": {
+        "decalageMin": 0,
+        "libelle": "heure de Paris",
+        "utc": "UTC+1"
+      },
+      "Europe/London": {
+        "decalageMin": -60,
+        "libelle": "heure de Londres",
+        "utc": "UTC+0"
+      }
+    },
+    "destinations": [
+      {
+        "id": "londres",
+        "nom": "Londres"
+      },
+      {
+        "id": "douvres",
+        "nom": "Douvres"
+      },
+      {
+        "id": "brighton",
+        "nom": "Brighton"
+      },
+      {
+        "id": "oxford",
+        "nom": "Oxford"
+      },
+      {
+        "id": "cantorbery",
+        "nom": "Cantorbéry"
+      },
+      {
+        "id": "manchester",
+        "nom": "Manchester"
+      }
+    ],
+    "modes": [
+      {
+        "id": "train",
+        "nom": "Train",
+        "services": [
+          "Prises électriques",
+          "Espace bagages",
+          "Voiture-bar"
+        ],
+        "conditions": "Échange gratuit jusqu'à 24 h avant le départ ; remboursement partiel au-delà (frais de 20 %)."
+      },
+      {
+        "id": "ferry",
+        "nom": "Ferry",
+        "services": [
+          "Salons climatisés",
+          "Restaurant et boutique",
+          "Pont extérieur"
+        ],
+        "conditions": "Échange gratuit jusqu'à 48 h avant le départ ; aucun remboursement en cas de non-présentation."
+      },
+      {
+        "id": "autocar",
+        "nom": "Autocar",
+        "services": [
+          "Sièges inclinables",
+          "Toilettes à bord",
+          "Soute à bagages"
+        ],
+        "conditions": "Échange gratuit jusqu'à 12 h avant le départ ; remboursement possible à 70 %."
+      },
+      {
+        "id": "avion",
+        "nom": "Avion",
+        "services": [
+          "Bagage cabine inclus",
+          "Enregistrement en ligne",
+          "Collation à bord"
+        ],
+        "conditions": "Échange avec frais de 35 € jusqu'à 24 h avant le départ ; taxes aéroportuaires remboursables."
+      },
+      {
+        "id": "combine",
+        "nom": "Formule combinée",
+        "services": [
+          "Billet unique pour tout le trajet",
+          "Correspondances garanties",
+          "Assistance à chaque étape"
+        ],
+        "conditions": "Correspondance manquée du fait d'un retard : réacheminement gratuit sur le prochain départ."
+      }
+    ],
+    "classes": [
+      {
+        "id": "standard",
+        "nom": "Standard",
+        "coef": 1.0
+      },
+      {
+        "id": "confort",
+        "nom": "Confort",
+        "coef": 1.25
+      },
+      {
+        "id": "premiere",
+        "nom": "Première",
+        "coef": 1.6
+      }
+    ],
+    "infosPratiques": {
+      "mention": "Informations indicatives : vérifiez les conditions en vigueur auprès des autorités avant de partir.",
+      "documents": "Un passeport en cours de validité est exigé pour entrer au Royaume-Uni. La plupart des voyageurs européens doivent aussi obtenir une autorisation de voyage électronique (ETA) avant le départ.",
+      "decalage": "Londres a une heure de moins que Paris : quand il est 10 h à Paris, il est 9 h à Londres. Les heures d'arrivée affichées sont toujours des heures locales.",
+      "bagages": "Prévoyez une valise et un bagage à main. Les liquides en cabine sont limités à 100 ml par contenant pour l'avion ; en train, arrivez 30 minutes avant le départ.",
+      "frontiere": "Les contrôles de police et de douane ont lieu avant l'embarquement. Comptez 30 à 60 minutes selon l'affluence et gardez vos documents à portée de main."
+    },
+    "avis": [
+      {
+        "id": "A-1",
+        "auteur": "Camille D.",
+        "trajet": "Paris-Nord → Londres St Pancras, en train",
+        "note": 5,
+        "texte": "2 h 18 de trajet, de centre-ville à centre-ville. Départ à l'heure, arrivée à l'heure : je ne prends plus l'avion pour Londres.",
+        "joursAvant": 3
+      },
+      {
+        "id": "A-2",
+        "auteur": "Julien M.",
+        "trajet": "Autocar de nuit Paris-Gallieni → Londres Victoria",
+        "note": 4,
+        "texte": "Le moins cher de la liste, et on arrive à Londres au petit matin. Un peu long, mais le tarif compense.",
+        "joursAvant": 9
+      },
+      {
+        "id": "A-3",
+        "auteur": "Inès B.",
+        "trajet": "Paris-Nord → Brighton, train puis correspondance",
+        "note": 5,
+        "texte": "Une correspondance bien pensée à Londres, l'équipe m'a indiqué le quai. Brighton en début d'après-midi, parfait.",
+        "joursAvant": 15
+      },
+      {
+        "id": "A-4",
+        "auteur": "Thomas R.",
+        "trajet": "Paris Bercy-Seine → Douvres, autocar et ferry",
+        "note": 4,
+        "texte": "Traversée agréable, la mer était calme. Les horaires sont bien indiqués en heure locale, ça évite les erreurs.",
+        "joursAvant": 27
+      },
+      {
+        "id": "A-5",
+        "auteur": "Léa P.",
+        "trajet": "Paris-Charles de Gaulle → Londres Heathrow, en avion",
+        "note": 4,
+        "texte": "Vol court et ponctuel, atterrissage à l'heure indiquée à Heathrow. Le départ de Roissy-Charles de Gaulle est très pratique.",
+        "joursAvant": 41
+      }
+    ],
+    "meteo": {
+      "mention": "Moyennes saisonnières indicatives, pas une prévision.",
+      "villes": {
+        "paris": {
+          "nom": "Paris",
+          "mois": [
+            {
+              "max": 7,
+              "min": 3,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 3,
+              "etat": "nuageux"
+            },
+            {
+              "max": 12,
+              "min": 5,
+              "etat": "nuageux"
+            },
+            {
+              "max": 16,
+              "min": 7,
+              "etat": "variable"
+            },
+            {
+              "max": 19,
+              "min": 10,
+              "etat": "variable"
+            },
+            {
+              "max": 23,
+              "min": 13,
+              "etat": "soleil"
+            },
+            {
+              "max": 25,
+              "min": 15,
+              "etat": "soleil"
+            },
+            {
+              "max": 25,
+              "min": 15,
+              "etat": "soleil"
+            },
+            {
+              "max": 21,
+              "min": 12,
+              "etat": "variable"
+            },
+            {
+              "max": 16,
+              "min": 9,
+              "etat": "pluie"
+            },
+            {
+              "max": 10,
+              "min": 6,
+              "etat": "pluie"
+            },
+            {
+              "max": 7,
+              "min": 4,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "londres": {
+          "nom": "Londres",
+          "mois": [
+            {
+              "max": 8,
+              "min": 3,
+              "etat": "pluie"
+            },
+            {
+              "max": 9,
+              "min": 3,
+              "etat": "nuageux"
+            },
+            {
+              "max": 11,
+              "min": 4,
+              "etat": "nuageux"
+            },
+            {
+              "max": 14,
+              "min": 6,
+              "etat": "variable"
+            },
+            {
+              "max": 18,
+              "min": 9,
+              "etat": "variable"
+            },
+            {
+              "max": 21,
+              "min": 12,
+              "etat": "variable"
+            },
+            {
+              "max": 23,
+              "min": 14,
+              "etat": "soleil"
+            },
+            {
+              "max": 23,
+              "min": 14,
+              "etat": "soleil"
+            },
+            {
+              "max": 20,
+              "min": 11,
+              "etat": "variable"
+            },
+            {
+              "max": 15,
+              "min": 8,
+              "etat": "pluie"
+            },
+            {
+              "max": 11,
+              "min": 5,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 4,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "douvres": {
+          "nom": "Douvres",
+          "mois": [
+            {
+              "max": 7,
+              "min": 4,
+              "etat": "pluie"
+            },
+            {
+              "max": 7,
+              "min": 4,
+              "etat": "nuageux"
+            },
+            {
+              "max": 10,
+              "min": 5,
+              "etat": "nuageux"
+            },
+            {
+              "max": 13,
+              "min": 6,
+              "etat": "variable"
+            },
+            {
+              "max": 16,
+              "min": 9,
+              "etat": "variable"
+            },
+            {
+              "max": 19,
+              "min": 12,
+              "etat": "soleil"
+            },
+            {
+              "max": 21,
+              "min": 14,
+              "etat": "soleil"
+            },
+            {
+              "max": 21,
+              "min": 14,
+              "etat": "soleil"
+            },
+            {
+              "max": 19,
+              "min": 12,
+              "etat": "variable"
+            },
+            {
+              "max": 15,
+              "min": 10,
+              "etat": "pluie"
+            },
+            {
+              "max": 10,
+              "min": 7,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 5,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "brighton": {
+          "nom": "Brighton",
+          "mois": [
+            {
+              "max": 8,
+              "min": 4,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 4,
+              "etat": "nuageux"
+            },
+            {
+              "max": 10,
+              "min": 5,
+              "etat": "variable"
+            },
+            {
+              "max": 13,
+              "min": 7,
+              "etat": "variable"
+            },
+            {
+              "max": 16,
+              "min": 10,
+              "etat": "variable"
+            },
+            {
+              "max": 19,
+              "min": 12,
+              "etat": "soleil"
+            },
+            {
+              "max": 21,
+              "min": 15,
+              "etat": "soleil"
+            },
+            {
+              "max": 21,
+              "min": 15,
+              "etat": "soleil"
+            },
+            {
+              "max": 19,
+              "min": 13,
+              "etat": "variable"
+            },
+            {
+              "max": 15,
+              "min": 10,
+              "etat": "pluie"
+            },
+            {
+              "max": 11,
+              "min": 7,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 5,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "oxford": {
+          "nom": "Oxford",
+          "mois": [
+            {
+              "max": 7,
+              "min": 2,
+              "etat": "brouillard"
+            },
+            {
+              "max": 8,
+              "min": 2,
+              "etat": "nuageux"
+            },
+            {
+              "max": 11,
+              "min": 3,
+              "etat": "nuageux"
+            },
+            {
+              "max": 14,
+              "min": 5,
+              "etat": "variable"
+            },
+            {
+              "max": 18,
+              "min": 8,
+              "etat": "variable"
+            },
+            {
+              "max": 21,
+              "min": 11,
+              "etat": "variable"
+            },
+            {
+              "max": 23,
+              "min": 13,
+              "etat": "soleil"
+            },
+            {
+              "max": 23,
+              "min": 13,
+              "etat": "soleil"
+            },
+            {
+              "max": 20,
+              "min": 10,
+              "etat": "variable"
+            },
+            {
+              "max": 15,
+              "min": 7,
+              "etat": "brouillard"
+            },
+            {
+              "max": 10,
+              "min": 4,
+              "etat": "pluie"
+            },
+            {
+              "max": 7,
+              "min": 2,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "cantorbery": {
+          "nom": "Cantorbéry",
+          "mois": [
+            {
+              "max": 8,
+              "min": 2,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 2,
+              "etat": "nuageux"
+            },
+            {
+              "max": 11,
+              "min": 3,
+              "etat": "nuageux"
+            },
+            {
+              "max": 14,
+              "min": 5,
+              "etat": "variable"
+            },
+            {
+              "max": 18,
+              "min": 8,
+              "etat": "variable"
+            },
+            {
+              "max": 21,
+              "min": 11,
+              "etat": "soleil"
+            },
+            {
+              "max": 23,
+              "min": 13,
+              "etat": "soleil"
+            },
+            {
+              "max": 23,
+              "min": 13,
+              "etat": "soleil"
+            },
+            {
+              "max": 20,
+              "min": 11,
+              "etat": "variable"
+            },
+            {
+              "max": 15,
+              "min": 8,
+              "etat": "pluie"
+            },
+            {
+              "max": 11,
+              "min": 5,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 3,
+              "etat": "nuageux"
+            }
+          ]
+        },
+        "manchester": {
+          "nom": "Manchester",
+          "mois": [
+            {
+              "max": 7,
+              "min": 2,
+              "etat": "pluie"
+            },
+            {
+              "max": 8,
+              "min": 2,
+              "etat": "pluie"
+            },
+            {
+              "max": 10,
+              "min": 3,
+              "etat": "nuageux"
+            },
+            {
+              "max": 13,
+              "min": 5,
+              "etat": "variable"
+            },
+            {
+              "max": 16,
+              "min": 8,
+              "etat": "variable"
+            },
+            {
+              "max": 19,
+              "min": 11,
+              "etat": "variable"
+            },
+            {
+              "max": 21,
+              "min": 13,
+              "etat": "variable"
+            },
+            {
+              "max": 20,
+              "min": 13,
+              "etat": "variable"
+            },
+            {
+              "max": 18,
+              "min": 10,
+              "etat": "pluie"
+            },
+            {
+              "max": 14,
+              "min": 8,
+              "etat": "pluie"
+            },
+            {
+              "max": 10,
+              "min": 5,
+              "etat": "brouillard"
+            },
+            {
+              "max": 7,
+              "min": 3,
+              "etat": "pluie"
+            }
+          ]
+        }
+      },
+      "etats": {
+        "soleil": {
+          "libelle": "Ensoleillé",
+          "visibilite": 30,
+          "detail": "vent faible"
+        },
+        "variable": {
+          "libelle": "Éclaircies",
+          "visibilite": 25,
+          "detail": "vent modéré"
+        },
+        "nuageux": {
+          "libelle": "Ciel couvert",
+          "visibilite": 18,
+          "detail": "vent faible"
+        },
+        "pluie": {
+          "libelle": "Averses fréquentes",
+          "visibilite": 10,
+          "detail": "vent soutenu"
+        },
+        "brouillard": {
+          "libelle": "Brouillard",
+          "visibilite": 0.8,
+          "detail": "vent nul"
+        }
+      }
+    }
+  },
+  "lieux": {
+    "paris-nord": {
+      "nom": "Paris-Nord",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "gare",
+      "lat": 48.8809,
+      "lon": 2.3553
+    },
+    "paris-saint-lazare": {
+      "nom": "Paris Saint-Lazare",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "gare",
+      "lat": 48.876,
+      "lon": 2.325
+    },
+    "paris-bercy": {
+      "nom": "Paris Bercy-Seine",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "gare routière",
+      "lat": 48.8386,
+      "lon": 2.382
+    },
+    "paris-gallieni": {
+      "nom": "Paris-Gallieni",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "gare routière",
+      "lat": 48.8633,
+      "lon": 2.4158
+    },
+    "paris-cdg": {
+      "nom": "Paris-Charles de Gaulle",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "aéroport",
+      "lat": 49.0097,
+      "lon": 2.5479
+    },
+    "paris-orly": {
+      "nom": "Paris-Orly",
+      "ville": "Paris",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "aéroport",
+      "lat": 48.7262,
+      "lon": 2.3652
+    },
+    "calais-port": {
+      "nom": "Calais, port",
+      "ville": "Calais",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "port",
+      "lat": 50.964,
+      "lon": 1.87
+    },
+    "dieppe-gare": {
+      "nom": "Dieppe, gare",
+      "ville": "Dieppe",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "gare",
+      "lat": 49.9275,
+      "lon": 1.084
+    },
+    "dieppe-port": {
+      "nom": "Dieppe, port",
+      "ville": "Dieppe",
+      "pays": "France",
+      "fuseau": "Europe/Paris",
+      "type": "port",
+      "lat": 49.9355,
+      "lon": 1.083
+    },
+    "london-st-pancras": {
+      "nom": "Londres St Pancras",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.532,
+      "lon": -0.1264
+    },
+    "london-victoria": {
+      "nom": "Londres Victoria",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.4952,
+      "lon": -0.1441
+    },
+    "london-marylebone": {
+      "nom": "Londres Marylebone",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.5225,
+      "lon": -0.1631
+    },
+    "london-victoria-coach": {
+      "nom": "Londres Victoria Coach Station",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare routière",
+      "lat": 51.4914,
+      "lon": -0.1493
+    },
+    "london-heathrow": {
+      "nom": "Londres Heathrow",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "aéroport",
+      "lat": 51.47,
+      "lon": -0.4543
+    },
+    "london-gatwick": {
+      "nom": "Londres Gatwick",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "aéroport",
+      "lat": 51.1537,
+      "lon": -0.1821
+    },
+    "london-city": {
+      "nom": "Londres City",
+      "ville": "Londres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "aéroport",
+      "lat": 51.5048,
+      "lon": 0.0495
+    },
+    "ashford-intl": {
+      "nom": "Ashford International",
+      "ville": "Ashford",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.1435,
+      "lon": 0.8758
+    },
+    "canterbury-west": {
+      "nom": "Cantorbéry-Ouest",
+      "ville": "Cantorbéry",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.2842,
+      "lon": 1.076
+    },
+    "douvres-docks": {
+      "nom": "Douvres, Western Docks",
+      "ville": "Douvres",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "port",
+      "lat": 51.127,
+      "lon": 1.336
+    },
+    "newhaven-port": {
+      "nom": "Newhaven, port",
+      "ville": "Newhaven",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "port",
+      "lat": 50.792,
+      "lon": 0.056
+    },
+    "newhaven-harbour": {
+      "nom": "Newhaven Harbour",
+      "ville": "Newhaven",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 50.793,
+      "lon": 0.054
+    },
+    "brighton": {
+      "nom": "Brighton",
+      "ville": "Brighton",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 50.829,
+      "lon": -0.1411
+    },
+    "oxford": {
+      "nom": "Oxford",
+      "ville": "Oxford",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "gare",
+      "lat": 51.7535,
+      "lon": -1.27
+    },
+    "manchester-airport": {
+      "nom": "Manchester Airport",
+      "ville": "Manchester",
+      "pays": "Royaume-Uni",
+      "fuseau": "Europe/London",
+      "type": "aéroport",
+      "lat": 53.3537,
+      "lon": -2.275
+    }
+  },
+  "compagnies": {
+    "aurore-rail": {
+      "nom": "Aurore Rail",
+      "mode": "train"
+    },
+    "kent-link": {
+      "nom": "Kent Link",
+      "mode": "train"
+    },
+    "tamise-rail": {
+      "nom": "Tamise Rail",
+      "mode": "train"
+    },
+    "sussex-coast": {
+      "nom": "Sussex Coast Rail",
+      "mode": "train"
+    },
+    "normandie-express": {
+      "nom": "Normandie Rail Express",
+      "mode": "train"
+    },
+    "albion-cars": {
+      "nom": "Albion Cars",
+      "mode": "autocar"
+    },
+    "cap-blanc": {
+      "nom": "Cap Blanc Ferries",
+      "mode": "ferry"
+    },
+    "alouette-air": {
+      "nom": "Alouette Air",
+      "mode": "avion"
+    }
+  },
+  "voyages": [
+    {
+      "id": "TRV-101",
+      "depart": "07:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9001",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        }
+      ],
+      "prixEur": 79,
+      "capacite": 380,
+      "placesRestantes": 126,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "london-st-pancras",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-102",
+      "depart": "09:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9003",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        }
+      ],
+      "prixEur": 89,
+      "capacite": 380,
+      "placesRestantes": 58,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr",
+        "animaux"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "london-st-pancras",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-103",
+      "depart": "12:43",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9007",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        }
+      ],
+      "prixEur": 99,
+      "capacite": 380,
+      "placesRestantes": 212,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "london-st-pancras",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-104",
+      "depart": "17:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9013",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        }
+      ],
+      "prixEur": 139,
+      "capacite": 380,
+      "placesRestantes": 14,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "london-st-pancras",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-112",
+      "depart": "08:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9021",
+          "de": "paris-nord",
+          "vers": "ashford-intl",
+          "dureeMin": 120
+        },
+        {
+          "type": "correspondance",
+          "motif": "Correspondance à Ashford International",
+          "de": "ashford-intl",
+          "vers": "ashford-intl",
+          "dureeMin": 25
+        },
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "kent-link",
+          "numero": "KL 412",
+          "de": "ashford-intl",
+          "vers": "canterbury-west",
+          "dureeMin": 20
+        }
+      ],
+      "prixEur": 95,
+      "capacite": 380,
+      "placesRestantes": 88,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "canterbury-west",
+      "villeDestination": "cantorbery"
+    },
+    {
+      "id": "TRV-113",
+      "depart": "10:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9005",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        },
+        {
+          "type": "correspondance",
+          "motif": "Changement de gare : métro de St Pancras à Victoria",
+          "de": "london-st-pancras",
+          "vers": "london-victoria",
+          "dureeMin": 60
+        },
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "sussex-coast",
+          "numero": "SC 2210",
+          "de": "london-victoria",
+          "vers": "brighton",
+          "dureeMin": 60
+        }
+      ],
+      "prixEur": 119,
+      "capacite": 380,
+      "placesRestantes": 71,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "brighton",
+      "villeDestination": "brighton"
+    },
+    {
+      "id": "TRV-114",
+      "depart": "11:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9009",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        },
+        {
+          "type": "correspondance",
+          "motif": "Changement de gare : de St Pancras à Marylebone",
+          "de": "london-st-pancras",
+          "vers": "london-marylebone",
+          "dureeMin": 45
+        },
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "tamise-rail",
+          "numero": "TR 118",
+          "de": "london-marylebone",
+          "vers": "oxford",
+          "dureeMin": 70
+        }
+      ],
+      "prixEur": 115,
+      "capacite": 380,
+      "placesRestantes": 96,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-nord",
+      "destination": "oxford",
+      "villeDestination": "oxford"
+    },
+    {
+      "id": "TRV-121",
+      "depart": "08:35",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "avion",
+          "compagnie": "alouette-air",
+          "numero": "AL 301",
+          "de": "paris-cdg",
+          "vers": "london-heathrow",
+          "dureeMin": 80
+        }
+      ],
+      "prixEur": 119,
+      "capacite": 180,
+      "placesRestantes": 41,
+      "bagages": "1 bagage cabine (10 kg) inclus",
+      "badges": [
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Cabine",
+        "sieges": 84,
+        "colonnes": 6
+      },
+      "origine": "paris-cdg",
+      "destination": "london-heathrow",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-122",
+      "depart": "14:20",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "avion",
+          "compagnie": "alouette-air",
+          "numero": "AL 412",
+          "de": "paris-orly",
+          "vers": "london-gatwick",
+          "dureeMin": 85
+        }
+      ],
+      "prixEur": 99,
+      "capacite": 180,
+      "placesRestantes": 63,
+      "bagages": "1 bagage cabine (10 kg) inclus",
+      "badges": [
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Cabine",
+        "sieges": 84,
+        "colonnes": 6
+      },
+      "origine": "paris-orly",
+      "destination": "london-gatwick",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-123",
+      "depart": "07:40",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "avion",
+          "compagnie": "alouette-air",
+          "numero": "AL 355",
+          "de": "paris-cdg",
+          "vers": "manchester-airport",
+          "dureeMin": 100
+        }
+      ],
+      "prixEur": 109,
+      "capacite": 180,
+      "placesRestantes": 22,
+      "bagages": "1 bagage cabine (10 kg) inclus",
+      "badges": [
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Cabine",
+        "sieges": 84,
+        "colonnes": 6
+      },
+      "origine": "paris-cdg",
+      "destination": "manchester-airport",
+      "villeDestination": "manchester"
+    },
+    {
+      "id": "TRV-130",
+      "depart": "10:00",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "avion",
+          "compagnie": "alouette-air",
+          "numero": "AL 520",
+          "de": "paris-cdg",
+          "vers": "london-city",
+          "dureeMin": 60
+        }
+      ],
+      "prixEur": 139,
+      "capacite": 100,
+      "placesRestantes": 33,
+      "bagages": "1 bagage cabine (7 kg) inclus",
+      "badges": [
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Cabine",
+        "sieges": 84,
+        "colonnes": 6
+      },
+      "origine": "paris-cdg",
+      "destination": "london-city",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-201",
+      "depart": "06:30",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "autocar",
+          "compagnie": "albion-cars",
+          "numero": "AC 710",
+          "de": "paris-bercy",
+          "vers": "calais-port",
+          "dureeMin": 210
+        },
+        {
+          "type": "correspondance",
+          "motif": "Contrôles frontaliers et embarquement",
+          "de": "calais-port",
+          "vers": "calais-port",
+          "dureeMin": 60
+        },
+        {
+          "type": "trajet",
+          "mode": "ferry",
+          "compagnie": "cap-blanc",
+          "numero": "CB 1105",
+          "de": "calais-port",
+          "vers": "douvres-docks",
+          "dureeMin": 90
+        }
+      ],
+      "prixEur": 59,
+      "capacite": 52,
+      "placesRestantes": 17,
+      "bagages": "1 valise + 1 bagage à main",
+      "badges": [
+        "animaux"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Autocar",
+        "sieges": 52,
+        "colonnes": 4
+      },
+      "origine": "paris-bercy",
+      "destination": "douvres-docks",
+      "villeDestination": "douvres"
+    },
+    {
+      "id": "TRV-202",
+      "depart": "08:00",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "autocar",
+          "compagnie": "albion-cars",
+          "numero": "AC 802",
+          "de": "paris-gallieni",
+          "vers": "london-victoria-coach",
+          "dureeMin": 510
+        }
+      ],
+      "prixEur": 39,
+      "capacite": 52,
+      "placesRestantes": 9,
+      "bagages": "1 valise + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Autocar",
+        "sieges": 52,
+        "colonnes": 4
+      },
+      "origine": "paris-gallieni",
+      "destination": "london-victoria-coach",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-203",
+      "depart": "22:30",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "autocar",
+          "compagnie": "albion-cars",
+          "numero": "AC 822",
+          "de": "paris-gallieni",
+          "vers": "london-victoria-coach",
+          "dureeMin": 540
+        }
+      ],
+      "prixEur": 29,
+      "capacite": 52,
+      "placesRestantes": 31,
+      "bagages": "1 valise + 1 bagage à main",
+      "badges": [
+        "wifi"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Autocar",
+        "sieges": 52,
+        "colonnes": 4
+      },
+      "origine": "paris-gallieni",
+      "destination": "london-victoria-coach",
+      "villeDestination": "londres"
+    },
+    {
+      "id": "TRV-204",
+      "depart": "06:55",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "normandie-express",
+          "numero": "NR 1604",
+          "de": "paris-saint-lazare",
+          "vers": "dieppe-gare",
+          "dureeMin": 120
+        },
+        {
+          "type": "correspondance",
+          "motif": "Transfert vers le port et embarquement",
+          "de": "dieppe-gare",
+          "vers": "dieppe-port",
+          "dureeMin": 60
+        },
+        {
+          "type": "trajet",
+          "mode": "ferry",
+          "compagnie": "cap-blanc",
+          "numero": "CB 6804",
+          "de": "dieppe-port",
+          "vers": "newhaven-port",
+          "dureeMin": 240
+        },
+        {
+          "type": "correspondance",
+          "motif": "Transfert vers la gare de Newhaven Harbour",
+          "de": "newhaven-port",
+          "vers": "newhaven-harbour",
+          "dureeMin": 20
+        },
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "sussex-coast",
+          "numero": "SC 1109",
+          "de": "newhaven-harbour",
+          "vers": "brighton",
+          "dureeMin": 25
+        }
+      ],
+      "prixEur": 69,
+      "capacite": 200,
+      "placesRestantes": 48,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "animaux",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "origine": "paris-saint-lazare",
+      "destination": "brighton",
+      "villeDestination": "brighton"
+    },
+    {
+      "id": "TRV-913",
+      "depart": "15:13",
+      "segments": [
+        {
+          "type": "trajet",
+          "mode": "train",
+          "compagnie": "aurore-rail",
+          "numero": "AR 9913",
+          "de": "paris-nord",
+          "vers": "london-st-pancras",
+          "dureeMin": 138
+        }
+      ],
+      "prixEur": 99,
+      "capacite": 380,
+      "placesRestantes": 380,
+      "bagages": "2 valises + 1 bagage à main",
+      "badges": [
+        "wifi",
+        "pmr"
+      ],
+      "classes": [
+        "standard",
+        "confort",
+        "premiere"
+      ],
+      "plan": {
+        "libelle": "Voiture 7",
+        "sieges": 56,
+        "colonnes": 4
+      },
+      "nouveau": true,
+      "origine": "paris-nord",
+      "destination": "london-st-pancras",
+      "villeDestination": "londres"
+    }
+  ]
+}

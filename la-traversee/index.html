@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Traversée : voyages Paris ↔ Angleterre</title>
+<meta name="description" content="Train, ferry, autocar ou avion : tous les voyages entre Paris et l'Angleterre. Site de démonstration, aucune réservation réelle.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="theme-color" content="#0E2A47">
+<link rel="preload" href="assets/fonts/limelight-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="accueil">
+<div id="site-header"></div>
+
+<main id="contenu">
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="titre-hero">
+    <div class="container hero__haut">
+      <div class="hero__texte">
+        <p class="eyebrow">Agence de voyages · Départs de Paris</p>
+        <h1 id="titre-hero">Paris ↔ Angleterre, en toute sérénité</h1>
+        <p class="lead">Train sous la Manche, ferry, autocar ou avion : comparez tous nos départs et réservez en quelques clics.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#voyages">Voir les voyages</a>
+          <a class="btn btn--secondary" href="#infos">Informations pratiques</a>
+        </div>
+        <p class="hero__mention">Site de démonstration : aucune réservation réelle.</p>
+      </div>
+
+      <div class="clocks" role="group" aria-label="Heure actuelle à Paris et à Londres">
+        <div class="clock">
+          <span class="clock__ville">Paris</span>
+          <span class="clock__heure" data-horloge="Europe/Paris">--:--:--</span>
+          <span class="clock__utc" data-utc="Europe/Paris">UTC+1</span>
+        </div>
+        <div class="clock">
+          <span class="clock__ville">Londres</span>
+          <span class="clock__heure" data-horloge="Europe/London">--:--:--</span>
+          <span class="clock__utc" data-utc="Europe/London">UTC+0</span>
+        </div>
+        <p class="clocks__note">Londres a une heure de moins que Paris.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="panorama" data-panorama>
+        <svg viewBox="0 0 1200 420" role="img" aria-label="Illustration : la Manche entre la côte française et les falaises de Douvres, avec un avion dans le ciel, un ferry sur l'eau et un train dans le tunnel.">
+          <defs>
+            <linearGradient id="hero-ciel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--hero-sky-top)"/>
+              <stop offset="1" style="stop-color:var(--hero-sky-bottom)"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="420" fill="url(#hero-ciel)"/>
+
+          <!-- Ciel : soleil, nuages, avion -->
+          <g data-parallax="0.14">
+            <circle class="hero-soleil__anneau" cx="600" cy="150" r="92" fill="none" stroke-width="14" stroke-dasharray="4 13"/>
+            <circle class="hero-soleil" cx="600" cy="150" r="64"/>
+            <g transform="translate(0 70)"><g class="nuage nuage--1"><ellipse cx="30" cy="22" rx="32" ry="14"/><ellipse cx="58" cy="14" rx="26" ry="15"/><ellipse cx="84" cy="24" rx="28" ry="12"/></g></g>
+            <g transform="translate(0 130)"><g class="nuage nuage--2"><ellipse cx="26" cy="20" rx="26" ry="11"/><ellipse cx="50" cy="14" rx="22" ry="12"/><ellipse cx="72" cy="21" rx="24" ry="10"/></g></g>
+            <g transform="translate(0 40)"><g class="avion">
+              <line class="avion__trainee" x1="-130" y1="9" x2="-6" y2="9"/>
+              <path d="M0 6 L24 4 L36 -8 L42 -8 L36 4 L54 4 L60 -1 L64 -1 L60 9 L64 19 L60 19 L54 14 L36 14 L42 26 L36 26 L24 14 L0 12 Z"/>
+            </g></g>
+          </g>
+
+          <!-- Côtes : France (Tour Eiffel) et Angleterre (falaises, château) -->
+          <g data-parallax="0.06">
+            <path class="hero-terre" d="M0 296 L0 226 Q40 214 84 224 T176 230 Q236 234 292 252 L338 278 Q350 296 326 304 Z"/>
+            <path class="hero-terre hero-terre--2" d="M0 296 L0 252 Q60 244 120 256 T250 262 L310 280 L326 304 Z"/>
+            <path class="hero-ink" d="M136 230 L156 140 L160 140 L180 230 L172 230 L158 168 L144 230 Z"/>
+            <rect class="hero-ink" x="146" y="196" width="24" height="4"/>
+            <path class="hero-falaise" d="M868 304 L874 256 Q902 246 934 248 L1012 246 Q1104 242 1200 238 L1200 304 Z"/>
+            <path class="hero-falaise-bord" d="M868 304 L874 256 L886 258 L884 304 Z"/>
+            <path class="hero-herbe" d="M874 256 Q902 246 934 248 L1012 246 Q1104 242 1200 238 L1200 250 Q1104 254 1012 258 L934 260 Q902 258 876 266 Z"/>
+            <g class="hero-chateau"><rect x="1036" y="214" width="38" height="32"/><rect x="1032" y="208" width="8" height="8"/><rect x="1046" y="208" width="8" height="8"/><rect x="1060" y="208" width="8" height="8"/><rect x="1070" y="208" width="8" height="8"/></g>
+          </g>
+
+          <!-- Mer -->
+          <rect y="296" width="1200" height="124" class="hero-mer"/>
+          <g class="vagues vagues--arriere"><path class="hero-mer-2" d="M0 304 q100 -14 200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 V420 H0 Z"/></g>
+
+          <!-- Ferry -->
+          <g class="ferry"><g class="ferry__tangage">
+            <path class="ferry__coque" d="M-56 -6 H56 L42 14 H-42 Z"/>
+            <rect class="ferry__cabine" x="-34" y="-30" width="64" height="24"/>
+            <rect class="ferry__hublot" x="-26" y="-23" width="9" height="9"/><rect class="ferry__hublot" x="-11" y="-23" width="9" height="9"/><rect class="ferry__hublot" x="4" y="-23" width="9" height="9"/><rect class="ferry__hublot" x="19" y="-23" width="9" height="9"/>
+            <rect class="ferry__cheminee" x="-8" y="-48" width="16" height="18"/><rect class="ferry__bande" x="-8" y="-42" width="16" height="5"/>
+            <line class="ferry__mat" x1="22" y1="-30" x2="22" y2="-52"/><path class="ferry__pavillon" d="M22 -52 L36 -47 L22 -42 Z"/>
+          </g></g>
+
+          <g class="vagues vagues--avant"><path class="hero-mer-3" d="M0 336 q100 -14 200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 t200 0 V420 H0 Z"/></g>
+
+          <!-- Fond marin et tunnel : coupe -->
+          <path class="hero-fond" d="M0 384 Q150 376 300 384 T600 382 T900 384 T1200 380 V420 H0 Z"/>
+          <rect class="hero-tunnel" x="0" y="388" width="1200" height="26" rx="13"/>
+          <line class="hero-tunnel__rail" x1="0" y1="408" x2="1200" y2="408"/>
+          <g class="train">
+            <rect class="train__voiture" x="0" y="394" width="44" height="13" rx="4"/><rect class="train__voiture" x="48" y="394" width="44" height="13" rx="4"/><rect class="train__voiture" x="96" y="394" width="44" height="13" rx="4"/>
+            <path class="train__voiture train__voiture--tete" d="M144 394 H176 Q190 394 196 401 Q190 407 176 407 H144 Z"/>
+            <path class="train__vitres" d="M8 399h6M18 399h6M28 399h6M56 399h6M66 399h6M76 399h6M104 399h6M114 399h6M124 399h6M170 399h8"/>
+          </g>
+
+          <text class="hero-titre-mer" x="600" y="364" text-anchor="middle" aria-hidden="true">LA MANCHE</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="container">
+      <aside class="prochain" data-prochain hidden aria-label="Prochain départ de Paris">
+        <div class="prochain__texte">
+          <p class="prochain__titre">Prochain départ de Paris</p>
+          <p class="prochain__trajet" data-prochain-trajet></p>
+          <p class="prochain__detail" data-prochain-detail></p>
+        </div>
+        <div class="prochain__compte">
+          <span class="prochain__libelle">Départ dans</span>
+          <span class="prochain__decompte" role="timer" data-decompte>--</span>
+        </div>
+        <a class="btn btn--primary btn--sm" data-prochain-lien href="#voyages">Voir ce voyage</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ Voyages ============ -->
+  <section class="section" id="voyages" aria-labelledby="titre-voyages">
+    <div class="container">
+      <p class="eyebrow">Nos départs</p>
+      <h2 id="titre-voyages">Tous les voyages Paris ↔ Angleterre</h2>
+
+      <form class="filters reveal" id="filtres" aria-label="Filtrer les voyages" autocomplete="off">
+        <div class="filters__grille">
+          <div class="field"><label for="f-origine">Départ</label><select class="select" id="f-origine" name="origine"><option value="">Tous les lieux de départ</option></select></div>
+          <div class="field"><label for="f-destination">Destination</label><select class="select" id="f-destination" name="destination"><option value="">Toutes les destinations</option></select></div>
+          <div class="field"><label for="f-mode">Mode de transport</label><select class="select" id="f-mode" name="mode"><option value="">Tous les modes</option></select></div>
+          <div class="field"><label for="f-date">Date du voyage</label><input class="input" id="f-date" name="date" type="date"></div>
+          <div class="field"><label for="f-budget">Budget maximum : <output id="f-budget-valeur" for="f-budget">--</output></label><input id="f-budget" name="budget" type="range" step="5"></div>
+          <div class="field"><label for="f-tri">Trier par</label>
+            <select class="select" id="f-tri" name="tri">
+              <option value="depart">Heure de départ</option>
+              <option value="prix">Prix (du moins cher au plus cher)</option>
+              <option value="duree">Durée (du plus court au plus long)</option>
+            </select></div>
+        </div>
+        <div class="filters__pied">
+          <p class="filters__compte" id="compte" role="status" aria-live="polite"></p>
+          <button class="btn btn--ghost btn--sm" type="reset" id="f-reset">Réinitialiser les filtres</button>
+        </div>
+      </form>
+
+      <div class="voyages" id="liste-voyages" aria-busy="true">
+        <article class="card" aria-hidden="true"><div class="card__body"><span class="skeleton skeleton--line" style="width:40%">&nbsp;</span><span class="skeleton skeleton--title">&nbsp;</span><span class="skeleton skeleton--block">&nbsp;</span><span class="skeleton skeleton--line" style="margin-top:var(--space-4);width:80%">&nbsp;</span></div></article>
+        <article class="card" aria-hidden="true"><div class="card__body"><span class="skeleton skeleton--line" style="width:40%">&nbsp;</span><span class="skeleton skeleton--title">&nbsp;</span><span class="skeleton skeleton--block">&nbsp;</span><span class="skeleton skeleton--line" style="margin-top:var(--space-4);width:80%">&nbsp;</span></div></article>
+        <article class="card" aria-hidden="true"><div class="card__body"><span class="skeleton skeleton--line" style="width:40%">&nbsp;</span><span class="skeleton skeleton--title">&nbsp;</span><span class="skeleton skeleton--block">&nbsp;</span><span class="skeleton skeleton--line" style="margin-top:var(--space-4);width:80%">&nbsp;</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Avis ============ -->
+  <section class="section section--alt" id="avis" aria-labelledby="titre-avis">
+    <div class="container">
+      <p class="eyebrow">Ils ont voyagé avec nous</p>
+      <h2 id="titre-avis">Avis de voyageurs</h2>
+      <p class="lead" id="avis-moyenne" role="status"></p>
+      <div class="carrousel reveal" data-carrousel role="region" aria-roledescription="carrousel" aria-label="Avis de voyageurs">
+        <div class="carrousel__fenetre" data-annonce aria-live="off" aria-atomic="false">
+          <ul class="carrousel__piste" data-piste></ul>
+        </div>
+        <div class="carrousel__commandes">
+          <button class="btn btn--secondary btn--sm" type="button" data-precedent aria-label="Avis précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="avis__points" data-points></div>
+          <button class="btn btn--secondary btn--sm" type="button" data-suivant aria-label="Avis suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="btn btn--ghost btn--sm" type="button" data-lecture aria-pressed="false"></button>
+        </div>
+      </div>
+      <p class="muted avis__mention">Avis fictifs, rédigés pour cette démonstration.</p>
+    </div>
+  </section>
+
+  <!-- ============ Informations pratiques ============ -->
+  <section class="section" id="infos" aria-labelledby="titre-infos">
+    <div class="container">
+      <p class="eyebrow">Avant de partir</p>
+      <h2 id="titre-infos">Informations pratiques</h2>
+      <p class="lead" id="infos-mention">Informations indicatives.</p>
+      <div class="infos" id="infos-liste"></div>
+
+      <div class="meteo-bloc reveal" aria-labelledby="titre-meteo">
+        <h3 id="titre-meteo">Météo à la date choisie</h3>
+        <p class="muted"><span id="meteo-periode"></span> · <span id="meteo-mention"></span></p>
+        <div class="meteo-cartes" id="meteo-cartes"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

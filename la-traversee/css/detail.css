@@ -1,0 +1,109 @@
+/* La Traversée — page « Détail du voyage » (et styles réutilisés par la réservation et le billet). */
+
+:root, html[data-theme="day"] {
+  --map-sea: #cfe0ec;
+  --map-land: #efe6d2;
+  --map-land-line: #b6a98a;
+  --map-label: #0e2a47;
+  --map-train: #c8382e;
+  --map-ferry: #1f6fb2;
+  --map-autocar: #8a6a00;
+  --map-avion: #0e2a47;
+}
+html[data-theme="night"] {
+  --map-sea: #0f2338;
+  --map-land: #1f3550;
+  --map-land-line: #3b5878;
+  --map-label: #f4ebdc;
+  --map-train: #ff8a7d;
+  --map-ferry: #6db8f2;
+  --map-autocar: #e3c04e;
+  --map-avion: #f4ebdc;
+}
+
+.fil { margin-bottom: var(--space-4); }
+.fil a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+.detail__entete { margin-bottom: var(--space-6); }
+.detail__entete h1 { margin-bottom: var(--space-2); }
+.detail__h2 { font-family: var(--font-body); font-weight: 800; font-size: 1.3rem; margin-bottom: var(--space-3); }
+
+.detail__grille { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.detail__principal, .detail__lateral { display: grid; gap: var(--space-5); min-width: 0; }
+.detail__lateral { position: sticky; top: 5rem; }
+.detail__bas { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: var(--space-5); }
+
+/* Résumé */
+.resume { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0 0 var(--space-4); }
+.resume > div { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); text-align: center; }
+.resume dt { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+.resume dd { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.resume small { display: block; font-family: var(--font-body); font-size: 0.8rem; color: var(--text-soft); }
+
+/* Frise */
+.frise { list-style: none; margin: var(--space-4) 0 0; padding: 0; position: relative; }
+.frise::before { content: ""; position: absolute; left: 5.35rem; top: 0.9rem; bottom: 0.9rem; width: 3px; border-radius: 2px; background: var(--line); }
+.frise > li { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; gap: 0 var(--space-5); align-items: start; padding-block: var(--space-2); }
+.frise__point { align-items: center; }
+.frise__pastille { position: absolute; left: 4.85rem; top: 1.05rem; width: 1rem; height: 1rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface); z-index: 1; }
+.frise__heure { font-family: var(--font-display); font-size: 1.4rem; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.1; padding-top: 0.35rem; }
+.frise__heure small { display: block; font-family: var(--font-body); font-size: 0.7rem; color: var(--text-soft); line-height: 1.2; }
+.frise__jour { display: block; font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; color: var(--accent-text); }
+.frise__lieu { display: grid; padding: var(--space-2) 0 var(--space-2) var(--space-5); }
+.frise__lieu span { color: var(--text-soft); font-size: 0.9rem; }
+.frise__etape { grid-template-columns: 4.5rem 1fr; }
+.frise__etape > .frise__icone { grid-column: 1; justify-self: end; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); z-index: 1; margin-right: 0.15rem; }
+.frise__etape > .frise__icone + div { grid-column: 2; display: grid; padding: var(--space-2) 0 var(--space-2) var(--space-5); }
+.frise__etape span { color: var(--text-soft); font-size: 0.9rem; }
+.frise__etape .frise__icone { color: var(--text); }
+.frise__icone .icone { width: 1.3rem; height: 1.3rem; }
+.frise__etape--correspondance > div { color: var(--text-soft); font-style: italic; }
+
+/* Carte */
+.carte__svg { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.carte__mer { fill: var(--map-sea); }
+.carte__terre { fill: var(--map-land); stroke: var(--map-land-line); stroke-linejoin: round; }
+.carte__pays { fill: var(--map-land-line); font-family: var(--font-body); font-weight: 800; letter-spacing: 0.25em; }
+.carte__trace { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: trace 1.4s var(--ease) both; animation-delay: var(--delai, 0s); }
+.carte__trace--train { stroke: var(--map-train); }
+.carte__trace--ferry { stroke: var(--map-ferry); }
+.carte__trace--autocar { stroke: var(--map-autocar); }
+.carte__trace--avion { stroke: var(--map-avion); }
+.carte__repere circle { fill: var(--surface); stroke: var(--map-label); }
+.carte__repere text { fill: var(--map-label); stroke: var(--map-land); paint-order: stroke; font-family: var(--font-body); font-weight: 800; }
+.carte__legende { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; margin: var(--space-3) 0 0; padding: 0; font-size: 0.9rem; }
+.carte__legende li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.carte__trait { width: 1.6rem; height: 0; border-top: 4px solid; border-radius: 2px; }
+.carte__trait--train { border-color: var(--map-train); }
+.carte__trait--ferry { border-color: var(--map-ferry); }
+.carte__trait--autocar { border-color: var(--map-autocar); }
+.carte__trait--avion { border-color: var(--map-avion); }
+
+/* Prix, services, conditions */
+.detail__prix { margin: 0; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; }
+.detail__prix small { display: block; font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; color: var(--text-soft); }
+.classes { width: 100%; margin: var(--space-4) 0; border-collapse: collapse; font-size: 0.95rem; }
+.classes th, .classes td { padding: var(--space-2) var(--space-2); border-bottom: 1px solid var(--line); text-align: left; }
+.classes thead th { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); }
+.classes td { font-variant-numeric: tabular-nums; }
+.services { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.services li { display: flex; align-items: center; gap: var(--space-3); }
+.services .icone { width: 1.3rem; height: 1.3rem; flex: none; color: var(--ok); }
+.conditions { margin: 0; display: grid; gap: var(--space-4); }
+.conditions dt { font-weight: 800; }
+.conditions dd { margin: 0.15rem 0 0; color: var(--text-soft); }
+
+@media (max-width: 900px) {
+  .detail__grille { grid-template-columns: minmax(0, 1fr); }
+  .detail__lateral { position: static; }
+}
+@media (max-width: 520px) {
+  .resume { gap: var(--space-2); }
+  .resume > div { padding: var(--space-2); }
+  .resume dd { font-size: 1.2rem; }
+  .resume dt { letter-spacing: 0.04em; font-size: 0.7rem; }
+  .frise::before { left: 4.35rem; }
+  .frise__pastille { left: 3.85rem; }
+  .frise > li, .frise__etape { grid-template-columns: 3.5rem 1fr; gap: 0 var(--space-4); }
+  .frise__heure { font-size: 1.15rem; }
+}

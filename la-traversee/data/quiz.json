@@ -1,0 +1,137 @@
+{
+  "questions": [
+    {
+      "id": "decalage",
+      "texte": "Quand il est 14 h à Paris, quelle heure est-il à Londres ?",
+      "choix": [
+        "13 h",
+        "14 h",
+        "15 h",
+        "12 h"
+      ],
+      "bonne": 0,
+      "explication": "Londres a une heure de moins que Paris, toute l'année."
+    },
+    {
+      "id": "monnaie",
+      "texte": "Quelle est la monnaie du Royaume-Uni ?",
+      "choix": [
+        "L'euro",
+        "La livre sterling",
+        "Le franc suisse",
+        "Le dollar"
+      ],
+      "bonne": 1,
+      "explication": "La livre sterling (£) : c'est pourquoi les prix du site sont aussi donnés en £."
+    },
+    {
+      "id": "circulation",
+      "texte": "De quel côté de la route circule-t-on au Royaume-Uni ?",
+      "choix": [
+        "À droite",
+        "Au centre",
+        "À gauche",
+        "Cela dépend de la ville"
+      ],
+      "bonne": 2,
+      "explication": "On y roule à gauche, ce qui change aussi le sens dans lequel on regarde avant de traverser."
+    },
+    {
+      "id": "falaises",
+      "texte": "Quel port anglais est célèbre pour ses falaises blanches ?",
+      "choix": [
+        "Douvres",
+        "Liverpool",
+        "Newcastle",
+        "Plymouth"
+      ],
+      "bonne": 0,
+      "explication": "Les falaises blanches de Douvres se voient depuis les ferries qui traversent le Pas de Calais."
+    },
+    {
+      "id": "detroit",
+      "texte": "Environ quelle est la largeur du Pas de Calais, à son endroit le plus étroit ?",
+      "choix": [
+        "3 km",
+        "33 km",
+        "133 km",
+        "333 km"
+      ],
+      "bonne": 1,
+      "explication": "Environ 33 km séparent Douvres du cap Gris-Nez."
+    },
+    {
+      "id": "tunnel",
+      "texte": "Sur ses 50 km, quelle longueur du tunnel sous la Manche passe sous la mer ?",
+      "choix": [
+        "Environ 38 km",
+        "Environ 8 km",
+        "Environ 48 km",
+        "Environ 18 km"
+      ],
+      "bonne": 0,
+      "explication": "Environ 38 km des 50 km du tunnel sont sous la mer, le reste est sous terre de chaque côté."
+    },
+    {
+      "id": "prise",
+      "texte": "Quelle prise électrique utilise-t-on au Royaume-Uni ?",
+      "choix": [
+        "La même qu'en France",
+        "Une prise à trois broches rectangulaires (type G)",
+        "Une prise ronde à deux broches",
+        "Une prise USB uniquement"
+      ],
+      "bonne": 1,
+      "explication": "Un adaptateur est utile : la prise britannique (type G) est différente de la prise française."
+    },
+    {
+      "id": "capitale",
+      "texte": "Quelle est la capitale de l'Angleterre ?",
+      "choix": [
+        "Manchester",
+        "Londres",
+        "Oxford",
+        "Brighton"
+      ],
+      "bonne": 1,
+      "explication": "Londres : c'est aussi là que arrivent la plupart des voyages de l'agence."
+    },
+    {
+      "id": "fleuve",
+      "texte": "Quel fleuve traverse Londres ?",
+      "choix": [
+        "La Seine",
+        "La Tamise",
+        "La Loire",
+        "Le Rhin"
+      ],
+      "bonne": 1,
+      "explication": "La Tamise traverse Londres, de l'ouest vers l'estuaire."
+    },
+    {
+      "id": "metro",
+      "texte": "Que signifie « Mind the gap » dans le métro londonien ?",
+      "choix": [
+        "Attention à l'espace entre le quai et la rame",
+        "Poussez-vous",
+        "Ne courez pas",
+        "Tenez la rampe"
+      ],
+      "bonne": 0,
+      "explication": "C'est l'avertissement sonore pour l'espace entre le quai et la rame."
+    },
+    {
+      "id": "capot",
+      "toujours": true,
+      "texte": "« Les vrais inspecteurs regardent sous le capot (F12) », lit-on dans le carnet de bord. Sur un ferry, que trouve-t-on sous le pont, là où l'on « regarde sous le capot » ?",
+      "choix": [
+        "La salle des machines",
+        "La passerelle de navigation",
+        "Le pont promenade",
+        "La cabine du commandant"
+      ],
+      "bonne": 0,
+      "explication": "Les moteurs d'un ferry sont dans la salle des machines, sous le pont. Pour une page web aussi, tout se joue souvent sous le capot."
+    }
+  ]
+}

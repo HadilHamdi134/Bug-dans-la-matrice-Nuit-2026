@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace détente · La Traversée</title>
+<meta name="description" content="Deux petits jeux pour patienter avant le départ : une traversée du détroit en ferry et un quiz Paris ↔ Angleterre.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta name="theme-color" content="#0E2A47">
+<link rel="preload" href="assets/fonts/limelight-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/jeux.css">
+</head>
+<body data-page="jeux">
+<div id="site-header"></div>
+
+<main id="contenu">
+  <section class="section" aria-labelledby="titre-jeux">
+    <div class="container">
+      <p class="eyebrow">Espace détente</p>
+      <h1 id="titre-jeux">Deux jeux pour patienter avant le départ</h1>
+      <p class="lead">Évitez les cargos avec votre ferry, ou testez vos connaissances sur la Manche. Vos meilleurs scores restent sur cet appareil.</p>
+      <nav class="jeux__ancres" aria-label="Aller à un jeu">
+        <a class="btn btn--secondary btn--sm" href="#ferry">Traversée du détroit</a>
+        <a class="btn btn--secondary btn--sm" href="#quiz">Quiz de la Manche</a>
+        <a class="btn btn--ghost btn--sm" href="#scores">Meilleurs scores</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ Jeu 1 : ferry ============ -->
+  <section class="section section--alt" id="ferry" aria-labelledby="titre-ferry">
+    <div class="container jeux__grille">
+      <div class="jeux__texte">
+        <p class="eyebrow">Jeu 1 · Adresse</p>
+        <h2 id="titre-ferry">Traversée du détroit</h2>
+        <p>Pilotez le ferry de gauche à droite. Évitez les bouées et les cargos, ramassez les billets : chaque billet vaut 10 points, et chaque seconde de traversée rapporte aussi. Vous avez trois vies.</p>
+        <ul class="jeux__aide">
+          <li><strong>Clavier :</strong> flèches ← → (ou A et D), P pour la pause.</li>
+          <li><strong>Écran tactile :</strong> glissez le doigt sur le jeu, ou maintenez les boutons ◀ ▶.</li>
+          <li><strong>Souris :</strong> cliquez-glissez sur le jeu.</li>
+        </ul>
+        <label class="case jeux__calme"><input type="checkbox" id="mode-calme"> Mode calme (plus lent, recommandé si vous préférez moins de mouvement)</label>
+        <p class="jeux__alt muted">Pas envie d'un jeu d'adresse ? <a href="#quiz">Le quiz</a> se joue entièrement au clavier et avec un lecteur d'écran.</p>
+      </div>
+
+      <div class="ferry-jeu">
+        <div class="ferry__hud" aria-hidden="true">
+          <span>Score <strong id="f-score">0</strong></span>
+          <span>Billets <strong id="f-billets">0</strong></span>
+          <span>Vies <strong id="f-vies" aria-hidden="true">♥♥♥</strong></span>
+        </div>
+        <div class="ferry__scene">
+          <canvas id="ferry-canvas" role="img" aria-label="Zone de jeu : un ferry évite des bouées et des cargos en mer et ramasse des billets. Ce jeu se joue à la vue ; le quiz est l'alternative accessible." data-etat="attente"></canvas>
+          <div class="ferry__voile" id="ferry-voile">
+            <p class="ferry__titre" id="ferry-titre">Prêt à appareiller ?</p>
+            <p id="ferry-detail">Appuyez sur « Jouer » pour lever l'ancre.</p>
+            <button class="btn btn--primary" type="button" id="ferry-jouer">Jouer</button>
+          </div>
+        </div>
+        <div class="ferry__commandes">
+          <button class="btn btn--secondary" type="button" id="ferry-gauche" aria-label="Aller à gauche (maintenir)">◀</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="ferry-pause" disabled>Pause</button>
+          <button class="btn btn--secondary" type="button" id="ferry-droite" aria-label="Aller à droite (maintenir)">▶</button>
+        </div>
+        <p class="visually-hidden" id="ferry-annonce" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Jeu 2 : quiz ============ -->
+  <section class="section" id="quiz" aria-labelledby="titre-quiz">
+    <div class="container quiz">
+      <p class="eyebrow">Jeu 2 · Culture</p>
+      <h2 id="titre-quiz">Quiz de la Manche</h2>
+      <p class="lead">Dix questions : un peu de culture, et quelques questions sur les voyages de l'agence.</p>
+      <div class="quiz__zone card" id="quiz-zone" aria-live="off">
+        <div class="card__body">
+          <p>Vous allez répondre à dix questions à choix unique, avec 20 secondes par question. Les questions changent à chaque partie.</p>
+          <label class="case quiz__sanslimite"><input type="checkbox" id="quiz-sans-limite"> Sans limite de temps</label>
+          <button class="btn btn--primary" type="button" id="quiz-start">Commencer le quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Scores ============ -->
+  <section class="section section--alt" id="scores" aria-labelledby="titre-scores">
+    <div class="container">
+      <p class="eyebrow">Palmarès</p>
+      <h2 id="titre-scores">Meilleurs scores</h2>
+      <p class="muted">Enregistrés uniquement dans ce navigateur. Les cinq meilleurs de chaque jeu.</p>
+      <div class="scores__grille">
+        <div class="card"><div class="card__body"><h3>Traversée du détroit</h3><ol class="scores__liste" id="scores-ferry"></ol></div></div>
+        <div class="card"><div class="card__body"><h3>Quiz de la Manche</h3><ol class="scores__liste" id="scores-quiz"></ol></div></div>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" id="scores-effacer">Effacer mes scores</button>
+    </div>
+  </section>
+
+  <dialog class="modal" id="modale-scores" aria-labelledby="modale-scores-titre">
+    <div class="modal__body">
+      <h2 id="modale-scores-titre" class="detail__h2">Effacer tous les scores ?</h2>
+      <p>Les meilleurs scores des deux jeux seront supprimés de ce navigateur.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn--primary" type="button" id="scores-confirmer">Effacer</button>
+    </div>
+  </dialog>
+</main>
+
+<div id="site-footer"></div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/jeux.js"></script>
+</body>
+</html>

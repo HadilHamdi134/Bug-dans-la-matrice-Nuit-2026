@@ -1,0 +1,231 @@
+/* La Traversée — composants : boutons, cartes, badges, champs, modale, squelettes. */
+
+/* ================= Boutons ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 44px;
+  min-height: 44px;                       /* zone cliquable >= 44 px */
+  padding: 0.65rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s var(--ease), box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(2px) scale(0.98);  /* micro-animation au clic */
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Principal : rouge, plein */
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 3px 0 var(--btn-shadow);
+}
+.btn--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #b0312a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--btn-shadow);
+}
+.btn--primary:active:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 1px 0 var(--btn-shadow);
+}
+
+/* Secondaire : contour */
+.btn--secondary {
+  border-color: var(--text);
+  color: var(--text);
+}
+.btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Fantôme : sans cadre */
+.btn--ghost {
+  color: var(--text);
+  padding-inline: 1rem;
+}
+.btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--surface-2);
+}
+
+.btn--block { display: flex; width: 100%; }
+.btn--sm { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.95rem; }
+
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+
+/* ================= Badges ================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.badge--accent { background: var(--accent); border-color: transparent; color: var(--accent-contrast); }
+.badge--ok     { color: var(--ok); border-color: currentColor; background: transparent; }
+.badge--gold   { background: var(--gold); border-color: transparent; color: #1c1503; }
+
+/* ================= Cartes ================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.card--interactive:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+
+.card__body { padding: var(--space-5); }
+.card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px dashed var(--line);
+}
+
+/* Carte de voyage (structure réutilisée par l'accueil) */
+.trip__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.trip__mode { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--text); }
+.trip__mode svg { width: 1.5rem; height: 1.5rem; }
+.trip__route { font-family: var(--font-body); font-size: 1.15rem; font-weight: 800; line-height: 1.25; margin: 0 0 var(--space-4); }
+.trip__route small { display: block; font-weight: 400; color: var(--text-soft); font-size: 0.9rem; }
+
+.trip__times {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.trip__time { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; }
+.trip__time small { display: block; margin-top: 0.3rem; font-family: var(--font-body); font-size: 0.75rem; color: var(--text-soft); }
+.trip__time--end { text-align: right; }
+.trip__duration { text-align: center; font-size: 0.8rem; color: var(--text-soft); }
+.trip__duration::before {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-bottom: 0.3rem;
+  background: repeating-linear-gradient(90deg, var(--text-soft) 0 6px, transparent 6px 10px);
+}
+
+.trip__price { font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+.trip__price small { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-soft); }
+
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+
+/* Jauge de places restantes */
+.meter { margin-bottom: var(--space-2); }
+.meter__label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-soft); margin-bottom: 0.25rem; }
+.meter__bar { height: 8px; border-radius: var(--radius-pill); background: var(--surface-2); overflow: hidden; }
+.meter__fill { height: 100%; width: var(--fill, 50%); border-radius: inherit; background: var(--accent); transition: width 0.6s var(--ease); }
+
+/* ================= Champs de formulaire ================= */
+.field { display: grid; align-content: start; gap: var(--space-2); margin-bottom: var(--space-4); }
+.field label { font-weight: 700; font-size: 0.95rem; }
+.field__hint { font-size: 0.85rem; color: var(--text-soft); }
+.field__error { display: none; font-size: 0.85rem; font-weight: 600; color: var(--accent-text); }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.input:hover,
+.select:hover,
+.textarea:hover { border-color: var(--text-soft); }
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible { border-color: var(--focus); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 30%, transparent); }
+
+.field[data-invalid="true"] .input,
+.field[data-invalid="true"] .select { border-color: var(--accent-text); }
+.field[data-invalid="true"] .field__error { display: block; }
+
+input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+
+/* ================= Modale (<dialog>) ================= */
+.modal {
+  width: min(92vw, 30rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+}
+.modal[open] { animation: pop 0.35s var(--ease) both; }
+.modal::backdrop { background: rgba(7, 21, 36, 0.62); animation: backdrop-in 0.25s ease both; }
+.modal__body { padding: var(--space-5); }
+.modal__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; padding: 0 var(--space-5) var(--space-5); }
+
+/* ================= Squelettes de chargement ================= */
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  color: transparent;
+  user-select: none;
+}
+.skeleton--line { height: 1rem; margin-bottom: var(--space-3); }
+.skeleton--title { height: 1.6rem; width: 70%; margin-bottom: var(--space-4); }
+.skeleton--block { height: 4.5rem; }
+
+/* ================= État vide ================= */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+}
+.empty svg { width: 3.5rem; height: 3.5rem; color: var(--mist); }
